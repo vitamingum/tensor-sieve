@@ -49,5 +49,6 @@ sh tools/weights_compile.sh interval_transform.cpp interval_transform
 sh tools/weights_compile.sh interval_pair.cpp interval_pair
 sh tools/build_parity.sh
 sh tools/build_reverse.sh
+sh tools/build_axis.sh
 "${CXX:-c++}" -O3 -std=c++17 -Wall -Wextra -fPIC -shared "$@" order_kernel.cpp -lgmpxx -lgmp -o build/order_kernel.so
 "${CXX:-c++}" -O3 -std=c++17 -Wall -Wextra -fPIC -shared "$@" link_kernel.cpp -lgmpxx -lgmp -o build/link_kernel.so

@@ -2,6 +2,8 @@
 
 Local results through 16 December 2026 · Apple M4
 
+**Thirtieth round.** [A single Mersenne coordinate from a grid of collisions](AXIS_COLLISION.md) replaces the full factor sweep with two lists and a polynomial contraction. The primality decision takes about $N^{1/5}$ work up to logarithmic factors. At exponent 107 it took 3.51 s, about 11× faster than our earlier tensor product and over a million times slower than folded Lucas–Lehmer. The largest test, the known prime $2^{127}-1$, took 111 s. The note proves a limit on further compression by this particular interval method.
+
 **Twenty-ninth round.** [A reverse tensor sieve](REVERSE_TENSOR.md) cancels every mixed composite by parity and removes perfect powers in a final pass. A separate grouping of product pairs covered 100,000 integers through $2^{61}-1$ in 207 ms, with independent proofs for all 2,443 primes and 97,557 composites. At exponent 73, the Mersenne version found all factor pairs 46× faster than checking each admissible factor directly. Lucas–Lehmer remains much faster for single-number primality. No new record is claimed.
 
 **Twenty-eighth round.** [A square tensor with a large rank gap](PARITY_TENSOR.md) would have full rank on a prime and less than one billionth of that rank on a composite for the four screened record-sized candidates. Their ranks remain unknown. Parity counts recovered verified divisors for three small Mersenne composites. An exact block method reduced the exponent of the work for a fixed projection from 1 to 2/3 in the value of the candidate. This is still exponential in its length.
