@@ -1,0 +1,4 @@
+p,depth,traces_examined,accepted,example_accepted
+11,3,2047,4,64
+11,4,2047,0,
+23,7,8388607,0,

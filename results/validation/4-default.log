@@ -1,0 +1,13 @@
+20261215 15:18:39  PRPLL 1f58cbc starting
+20261215 15:18:39  config: -prp 150000001 -iters 2000 -proof 0 
+20261215 15:18:39  device 0, OpenCL Metal (Version 27.2.1 (Build 26B131)), Apple M4, unique id ''
+20261215 15:18:39  GPU memory limit 24.0 GB: 25.0 GB free less 1 GB (-maxAlloc to change)
+20261215 15:18:39 150000001 No FFTs found in tune.txt that can handle 150000001. Consider tuning with -tune
+20261215 15:18:39 150000001 config: 
+20261215 15:18:39 150000001 FFT: 3M 4:1K:6:256:101 (47.68 bpw)
+20261215 15:18:40 150000001 OK         0 on-load: blockSize 1000, 0000000000000003
+20261215 15:18:40 150000001 Proof generation disabled!
+20261215 15:18:58 150000001 Stopping, please wait..
+20261215 15:19:07 150000001 OK      2000 ab2b98556e771a7e 9040.4 ETA 15d 16:40:52; Z=1285 (avg 1285.5), ROEmax=0.010, ROEavg=0.008. 
+20261215 15:19:07  Exception "stop requested"
+20261215 15:19:07  Bye

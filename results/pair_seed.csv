@@ -1,0 +1,2 @@
+mode,n,rep,steps,warm,fused,fallback,ratio,guard_ns,lanes_ns,carry_ns,block_ns,base_ns,setup_ns,load_ns,extract_ns,total_ns,base_total_ns,low64,zero,status
+seed,136279843,0,128,18,55,0,0.478313282609,641895210,3183418337,300448954,4125771875,3375141042,158846291,19556708,11737000,4315919333,3460597000,16865405908715695248,0,match

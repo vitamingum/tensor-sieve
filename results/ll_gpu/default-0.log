@@ -1,0 +1,10 @@
+20261215 16:14:06  PRPLL 1f58cbc starting
+20261215 16:14:06  config: -ll 150000001 -iters 1000 -fft 4:1K:6:256:101 -use LL_JACOBI=0 
+20261215 16:14:06  device 0, OpenCL Metal (Version 27.2.1 (Build 26B131)), Apple M4, unique id ''
+20261215 16:14:06  GPU memory limit 24.0 GB: 25.0 GB free less 1 GB (-maxAlloc to change)
+20261215 16:14:06 150000001 config: 
+20261215 16:14:06 150000001 FFT: 3M 4:1K:6:256:101 (47.68 bpw)
+20261215 16:14:06 150000001 LL loaded @ 0 : 0000000000000004
+20261215 16:14:14 150000001      1000 d9243fa1a3d728b6 8151.0 ETA 14d 03:37:20
+20261215 16:14:14  Exception "stop requested"
+20261215 16:14:14  Bye

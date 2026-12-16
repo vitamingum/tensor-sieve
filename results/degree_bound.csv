@@ -1,0 +1,7 @@
+n,source_depth,target_depth,degree_cap,interpolants,universal_nonconstant
+13,3,2,2,64,2
+13,4,2,4,1024,2
+13,5,2,8,262144,2
+17,5,3,4,32768,2
+19,5,3,4,32768,2
+31,7,6,2,262144,2

@@ -1,0 +1,12 @@
+20261215 15:11:54  PRPLL 1f58cbc starting
+20261215 15:11:54  config: -dir build/run2 -prp 150000001 -iters 2000 -proof 0 -fft 4:512:6:512:202 
+20261215 15:11:54  device 0, OpenCL Metal (Version 27.2.1 (Build 26B131)), Apple M4, unique id ''
+20261215 15:11:54  GPU memory limit 24.0 GB: 25.0 GB free less 1 GB (-maxAlloc to change)
+20261215 15:11:54 150000001 config: 
+20261215 15:11:54 150000001 FFT: 3M 4:512:6:512:202 (47.68 bpw)
+20261215 15:11:57 150000001 OK         0 on-load: blockSize 1000, 0000000000000003
+20261215 15:11:57 150000001 Proof generation disabled!
+20261215 15:12:11 150000001 Stopping, please wait..
+20261215 15:12:17 150000001 OK      2000 ab2b98556e771a7e 7106.8 ETA 12d 08:06:49; Z=1536 (avg 1535.9), ROEmax=0.010, ROEavg=0.007. 
+20261215 15:12:18  Exception "stop requested"
+20261215 15:12:18  Bye

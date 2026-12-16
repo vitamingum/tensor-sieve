@@ -1,0 +1,2 @@
+mode,family,x,D,seed,K,n,r,tail,slot_bits,status,factor,gcd,score,packed_seconds,total_seconds,terms,chunks,max_operand_slots,weight
+retile,minus,2,107,3,59523847406782,0,0,0,256,prime,0,1,145053144668409457423195182412591,36.9066,52.7502,18601202314620,43,1540000,34574674079999877418542279471341
