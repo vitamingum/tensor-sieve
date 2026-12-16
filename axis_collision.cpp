@@ -86,7 +86,8 @@ static Z pack(const List& coefficients,U width){
     mpz_limbs_finish(v.get_mpz_t(),size);
     return v;
 }
-static List convolve(const List& a,const List& b,const Z& n,U offset,U length){
+using Mask=std::vector<unsigned char>;
+static List convolve(const List& a,const List& b,const Z& n,U offset,U length,const Mask* keep=nullptr){
     U w=(2*bits(n)+bits(Z(std::min(a.size(),b.size())))+GMP_NUMB_BITS-1)/GMP_NUMB_BITS;
     Z c=pack(a,w)*pack(b,w);
     U end=mpz_size(c.get_mpz_t());
@@ -94,6 +95,7 @@ static List convolve(const List& a,const List& b,const Z& n,U offset,U length){
     List out(length);
     for(U i=0;i<length;++i){
         U pos=w*(i+offset);
+        if(keep && !(*keep)[i])continue;
         if(pos>=end)break;
         auto x=out[i].get_mpz_t();
         mpz_import(x,std::min(end-pos,w),-1,sizeof(mp_limb_t),0,GMP_NAIL_BITS,ptr+pos);
@@ -118,7 +120,7 @@ static List product(const List& roots,U start,U count,const Z& n){
     return convolve(a,b,n,0,count+1);
 }
 // Column j returns P(beta^j) times the unit beta^(j*(j-1)/2).
-static List columns(const List& roots,const Z& beta,const Z& n,U width){
+static List columns(const List& roots,const Z& beta,const Z& n,U width,const Mask* keep=nullptr){
     U r=roots.size();
     auto a=product(roots,0,r,n);
     Z inverse=inv(beta,n),step=1,t=1;
@@ -127,7 +129,7 @@ static List columns(const List& roots,const Z& beta,const Z& n,U width){
     List b(r+width);
     t=step=1;
     for(Z& x:b){x=t;t=(t*step)%n;step=(step*beta)%n;}
-    return convolve(a,b,n,r,width);
+    return convolve(a,b,n,r,width,keep);
 }
 
 // A/B approximates (N/c^2-1)/m. The next denominator exceeds bound.
@@ -282,16 +284,17 @@ struct Run{
             first+=2*J+1;
         }
     }
-    void contract(){
+    void contract(const Mask* keep=nullptr){
         points=rows.size();
         if(!points){via="exact";return;}
-        auto v=columns(rows,beta,n,W);
+        auto v=columns(rows,beta,n,W,keep);
         Z all=1;
-        for(const Z& x:v)all=(all*x)%n;
+        for(U j=0;j<W;++j)if(!keep || (*keep)[j])all=(all*v[j])%n;
         Z g=gcdz(all,n);
         if(g==1){via="unit";return;}
         if(g<n){hit(g,"grid");return;}
         for(U j=0;j<W;++j){
+            if(keep && !(*keep)[j])continue;
             Z u=gcdz(v[j],n);
             if(u==1)continue;
             if(u<n){hit(u,"column");return;}
@@ -318,6 +321,8 @@ struct Run{
         tpoly=std::chrono::duration_cast<std::chrono::nanoseconds>(Clock::now()-mid).count();
     }
 };
+#include "axis_stride.hpp"
+
 // Test the packed column products against individual tensor entries,
 // including nonunits, repeated roots and a composite modulus.
 static void selftest(){
@@ -364,6 +369,8 @@ static void selftest(){
 int main(int argc,char** argv){
     try{
         if(argc==2 && std::string(argv[1])=="check"){selftest();return 0;}
+        if(argc==2 && std::string(argv[1])=="stride"){stride_stream(false);return 0;}
+        if(argc==2 && std::string(argv[1])=="wheel"){stride_stream(true);return 0;}
         bool detail=argc==2 && std::string(argv[1])=="detail";
         U p,seed;
         std::cout<<"p,seed,base,L,width,small_rows,blocks,full,rows,cells,verdict,via,factor,grid_ns,poly_ns,total_ns\n";

@@ -2,6 +2,8 @@
 
 Local results through 16 December 2026 · Apple M4
 
+**Thirty-first round.** [Removing columns before the collision product](AXIS_STRIDE.md) forces a multiple of 12 in the exponent, then shifts rows so they share missing columns. At exponent 107 the median fell from 3.49 s to 1.45 s. The 127-bit proof took 40.45 s in a single run. The method remains exponential. Two bounds explain why simply adding local congruences cannot deliver the desired change in scaling.
+
 **Thirtieth round.** [A single Mersenne coordinate from a grid of collisions](AXIS_COLLISION.md) replaces the full factor sweep with two lists and a polynomial contraction. The primality decision takes about $N^{1/5}$ work up to logarithmic factors. At exponent 107 it took 3.51 s, about 11× faster than our earlier tensor product and over a million times slower than folded Lucas–Lehmer. The largest test, the known prime $2^{127}-1$, took 111 s. The note proves a limit on further compression by this particular interval method.
 
 **Twenty-ninth round.** [A reverse tensor sieve](REVERSE_TENSOR.md) cancels every mixed composite by parity and removes perfect powers in a final pass. A separate grouping of product pairs covered 100,000 integers through $2^{61}-1$ in 207 ms, with independent proofs for all 2,443 primes and 97,557 composites. At exponent 73, the Mersenne version found all factor pairs 46× faster than checking each admissible factor directly. Lucas–Lehmer remains much faster for single-number primality. No new record is claimed.
