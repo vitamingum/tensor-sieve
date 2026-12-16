@@ -132,9 +132,17 @@ These are alternative paths on the same inputs. Do not add the counts. The Pytho
 
 ## Reproduce
 
-Run from this directory. The checks and small experiments use Python 3.10+ and only its standard library. The C++ programs need GMP with C++ bindings and a C++17 compiler.
+Run from the repository root. To try the [reverse tensor sieve](REVERSE_TENSOR.md) and verify the saved results, use Python 3.10+ with its standard library.
 
 ```sh
+python3 reverse_tensor.py 49
+python3 audit_reverse.py
+```
+
+The full test suite calls native executables and shared libraries. Build them before running the tests. The full CPU build uses a C++17 compiler, GMP with C++ bindings, and the macOS Accelerate framework.
+
+```sh
+sh tools/build_cpu.sh
 python3 -m unittest -v
 python3 verify.py
 python3 screen.py --summary < results/screen.csv
@@ -143,7 +151,6 @@ mkdir -p build
 python3 score.py > build/scores.csv
 python3 screen.py > build/screen.csv
 python3 screen.py --summary < build/screen.csv
-sh tools/build_cpu.sh
 build/ll
 build/lucas_screen 179
 build/lucas_screen --scan > build/lucas_hits.csv
